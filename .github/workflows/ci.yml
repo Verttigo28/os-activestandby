@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
           go-version: '1.27.2' # staticcheck must be built with the same Go that compiles the code
       - name: staticcheck
@@ -136,7 +136,7 @@ jobs:
           path: dist/repo
           persist-credentials: false
       - name: build the package (and sign the repository catalog) on FreeBSD
-        uses: vmactions/freebsd-vm@c46abacb49f09938ca4e1702d15d836285d694cc # v1
+        uses: vmactions/freebsd-vm@811efaaac0668df8bfb8308c3ec997b5ab50037b # v1
         env:
           PKG_SIGNING_KEY: ${{ secrets.PKG_SIGNING_KEY }} # only this step sees the key
         with:
@@ -174,12 +174,12 @@ jobs:
           { echo "Package signing key (keys/activestandby.pub) SHA-256 fingerprint:"; echo; echo "    $FP"; } > release-note.md
       - name: signed provenance for the package (public repositories only)
         if: ${{ !github.event.repository.private }} # GitHub offers attestations for public repositories (or paid plans) only
-        uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a # v3
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: |
             dist/os-activestandby-*.pkg
             dist/hasyncd-freebsd-amd64
-      - uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3
+      - uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3
         with:
           generate_release_notes: true
           body_path: release-note.md
